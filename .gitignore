@@ -38,3 +38,8 @@ dist/
 *.swp
 *.bak
 
+# Ignore TAO Toolkit models
+tao-toolkit/
+
+# Ignore sample streams
+streams/
