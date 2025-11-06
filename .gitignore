@@ -1,0 +1,40 @@
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Ignore model & weight files
+*.weights
+*.wts
+*.engine
+*.trt
+*.onnx
+*.pth
+*.pt
+*.bin
+
+# Ignore dataset folders
+datasets/
+data/
+videos/
+
+# Ignore DeepStream generated files
+**/models/
+**/results/
+**/logs/
+
+# Ignore Jetson build artifacts
+build/
+dist/
+*.egg-info/
+
+# Ignore system & temp files
+.DS_Store
+*.swp
+*.bak
+

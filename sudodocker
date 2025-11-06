@@ -1,0 +1,476 @@
+sudo docker run -it --rm \
+  --gpus all \
+  --device=/dev/video0 \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v /home/smith/Videos:/videos \
+  -v /home/smith/test/my_test.txt:/opt/nvidia/deepstream/deepstream-6.4/samples/configs/deepstream-app/my_test.txt \
+  -v /home/smith/test/models2:/opt/nvidia/deepstream/deepstream-6.4/samples/models \
+  -v /home/smith/test/config_infer_primary2.txt:/configs \
+  nvcr.io/nvidia/deepstream:6.4-triton-multiarch
+  
+  
+  sudo docker run -it --rm \
+  --gpus all \
+  --device=/dev/video0 \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v /home/smith/Videos:/videos \
+  nvcr.io/nvidia/deepstream:6.4-triton-multiarch
+cd /opt/nvidia/deepstream/deepstream-6.4/samples/configs/deepstream-app/
+cp source1_usb_dec_infer_resnet_int8.txt my_test.txt
+nano my_test.txt
+deepstream-app -c my_test.txt
+
+
+xhost +local:root
+sudo docker run -it --rm \
+  --gpus all \
+  --device=/dev/video0 \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v /home/smith/Videos:/videos \
+  -v /usr/local/cuda:/usr/local/cuda \
+  nvcr.io/nvidia/deepstream:6.4-triton-multiarch
+  
+  cd /opt/nvidia/deepstream/deepstream-6.4/sources/apps/sample_apps/deepstream-test1
+  
+  ls /usr/local/cuda/include/cuda_runtime_api.h
+  
+  ls -l /opt/nvidia/deepstream/deepstream-6.4/samples/streams
+  
+  cat /usr/local/cuda/include/cuda_runtime_api.h | head
+  
+  ls /usr/local/cuda/lib64/libcudart.so*
+
+
+  export CUDA_VER=12.4
+
+
+CFLAGS+= -I../../../includes \
+                -I /usr/local/cuda-$(CUDA_VER)/include
+
+
+LIBS+= -L/usr/local/cuda-$(CUDA_VER)/lib64/ -lcudart \
+                -L$(LIB_INSTALL_DIR) -lnvdsgst_meta -lnvds_meta -lnvds_yml_pars>
+                -lcuda -Wl,-rpath,$(LIB_INSTALL_DIR) \
+  
+  GST_DEBUG=3 ./deepstream-test1-app /opt/nvidia/deepstream/deepstream-6.4/samples/streams/sample_720p.h264
+  
+  GST_DEBUG=3 ./deepstream-test4-app file:///opt/nvidia/deepstream/deepstream-6.4/samples/streams/sample_qHD.h264
+  
+  GST_DEBUG=3 ./deepstream-test4-app \
+  -i /opt/nvidia/deepstream/deepstream-6.4/samples/streams/sample_qHD.h264 \
+  -p libnvds_mqtt_proto.so \
+  --conn-str="localhost;1883;ds-topic"
+
+
+  
+  
+deepstream-3d-action-recognition   deepstream-nmos
+deepstream-3d-depth-camera         deepstream-nvdsanalytics-test
+deepstream-app                     deepstream-nvof-test
+deepstream-appsrc-cuda-test        deepstream-opencv-test
+deepstream-appsrc-test             deepstream-preprocess-test
+deepstream-audio                   deepstream-segmentation-test
+deepstream-avsync                  deepstream-server
+deepstream-can-orientation-app     deepstream-test1
+deepstream-dewarper-test           deepstream-test2
+deepstream-gst-metadata-test       deepstream-test3
+deepstream-image-decode-test       deepstream-test4
+deepstream-image-meta-test         deepstream-test5
+deepstream-infer-tensor-meta-test  deepstream-testsr
+deepstream-lidar-inference-app     deepstream-transfer-learning-app
+deepstream-mrcnn-app               deepstream-ucx-test
+deepstream-multigpu-nvlink-test    deepstream-user-metadata-test
+
+root@010456fbe070:/opt/nvidia/deepstream/deepstream-6.4/sources/apps/sample_apps/deepstream-test5# ls /opt/nvidia/deepstream/deepstream-6.4/samples/configs/deepstream-app
+config_infer_primary.txt                 
+config_preprocess_sgie.txt                     
+source30_1080p_dec_infer-resnet_tiled_display_int8.txt
+config_infer_primary.yml                 
+config_tracker_IOU.yml                         
+source30_1080p_dec_infer-resnet_tiled_display_int8.yml
+config_infer_primary_endv.txt            
+config_tracker_NvDCF_accuracy.yml              
+source30_1080p_dec_preprocess_infer-resnet_tiled_display_int8.txt
+config_infer_secondary_vehiclemake.txt   
+config_tracker_NvDCF_max_perf.yml              
+source4_1080p_dec_infer-resnet_tracker_sgie_tiled_display_int8.txt
+config_infer_secondary_vehiclemake.yml   
+config_tracker_NvDCF_perf.yml                  
+source4_1080p_dec_infer-resnet_tracker_sgie_tiled_display_int8.yml
+config_infer_secondary_vehicletypes.txt  
+config_tracker_NvDeepSORT.yml                  
+source4_1080p_dec_infer-resnet_tracker_sgie_tiled_display_int8_gpu1.txt
+config_infer_secondary_vehicletypes.yml  
+config_tracker_NvSORT.yml                      
+source4_1080p_dec_preprocess_infer-resnet_preprocess_sgie_tiled_display_int8.txt
+config_mux_source30.txt                  source1_usb_dec_infer_resnet_int8.txt          sources_30.csv
+config_mux_source4.txt                   source2_1080p_dec_infer-resnet_demux_int8.txt  sources_4.csv
+config_preprocess.txt                    source2_dewarper_test.txt
+
+
+
+
+
+GST_DEBUG=3 ./deepstream-nmos-app /opt/nvidia/deepstream/deepstream-6.4/samples/streams/sample_720p.h264
+
+LIBS+= -L/usr/local/cuda/lib64/ \
+       -Wl,--start-group \
+       -lnvds_nmos -lnvds_meta -lnvds_infer -lnvbufsurface -lnvbufsurftransform \
+       -lgstreamer-1.0 -lgstapp-1.0 -lgstbase-1.0 -lgstvideo-1.0 \
+       -lgobject-2.0 -lglib-2.0 \
+       -lcuda -lcudart -lm -lrt \
+       -Wl,--end-group
+  
+GST_DEBUG=3 ./deepstream-test2-app /opt/nvidia/deepstream/deepstream-6.4/samples/streams/sample_720p.h264
+
+fisheye_dist.mp4       sample_720p.mp4        sample_office.mp4     sample_walk.mov
+pointcloud             sample_720p_mjpeg.mp4  sample_push.mov       sonyc_mixed_audio.wav
+sample_1080p_h264.mp4  sample_cam5.mp4        sample_qHD.h264       yoga.jpg
+sample_1080p_h265.mp4  sample_cam6.mp4        sample_qHD.mp4        yoga.mp4
+sample_720p.h264       sample_cans_jpg.tbz2   sample_ride_bike.mov
+sample_720p.jpg        sample_industrial.jpg  sample_run.mov
+
+
+
+
+./deepstream-test5-app -c configs/test5_config_file_src_infer.txt file:///opt/nvidia/deepstream/deepstream-6.4/samples/streams/sample_qHD.h264
+
+./deepstream-test5-app -c test5_config_file_src_infer.txt
+
+ffmpeg -i /home/smith/Videos/132849-754950619_tiny.mp4 -c:v copy -bsf:v h264_mp4toannexb -an /home/smith/Videos/output1.h264
+
+for file in /home/smith/Videos/*.mp4; do
+  filename=$(basename "$file" .mp4)
+  ffmpeg -i "$file" -c:v copy -bsf:v h264_mp4toannexb -an "/home/smith/Videos/${filename}.h264"
+done
+
+ffmpeg -i /home/smith/Videos/53125-472583428_tiny.mp4 -vf fps=25 -c:v libx264 -preset veryfast -pix_fmt yuv420p -movflags +faststart /home/smith/Videos/fixed_output.mp4
+
+
+GST_DEBUG=3 ./deepstream-test2-app /videos/output1.h264
+
+export LD_LIBRARY_PATH=/opt/nvidia/deepstream/deepstream-6.4/lib:$LD_LIBRARY_PATH
+echo $LD_LIBRARY_PATH
+
+# Zookeeper
+docker run -d --name zookeeper --network deepstream-net \
+  -e ALLOW_ANONYMOUS_LOGIN=yes \
+  bitnami/zookeeper:latest
+
+docker run -d --name kafka \
+  --network deepstream-net \
+  -e KAFKA_CFG_ZOOKEEPER_CONNECT=zookeeper:2181 \
+  -e KAFKA_CFG_NODE_ID=1 \
+  -e KAFKA_CFG_PROCESS_ROLES=broker,controller \
+  -e KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=1@kafka:9093 \
+  -e KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093 \
+  -e KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092 \
+  -e KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT \
+  -e KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER \
+  -p 9092:9092 \
+  bitnami/kafka:latest
+
+docker network connect deepstream-net 5191f45f57fe
+
+docker exec -it kafka bash
+
+nano dstest4_config.yml
+
+./deepstream-test4-app dstest4_config.yml
+
+./deepstream-test4-app \
+  -i /opt/nvidia/deepstream/deepstream-6.4/samples/streams/sample_720p.h264 \
+  -p /opt/nvidia/deepstream/deepstream-6.4/lib/libnvds_kafka_proto.so \
+  --conn-str="kafka;9092;deepstream_topic"
+
+
+
+msgbroker:
+  proto-lib: /opt/nvidia/deepstream/deepstream/lib/libnvds_kafka_proto.so
+  conn-str: "172.18.0.2;9092"
+  topic: "deepstream_topic"
+  sync: 0
+  
+  
+
+
+docker exec -it kafka kafka-console-consumer.sh \
+  --bootstrap-server localhost:9092 \
+  --topic deepstream_topic \
+  --from-beginning
+
+
+python3
+model.export(format="onnx", opset=12, dynamic=True)
+
+sudo docker run -it --rm \
+  --gpus all \
+  --device=/dev/video0 \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v /home/smith/Videos:/videos \
+  -v /usr/local/cuda:/usr/local/cuda \
+  -v /home/smith/models:/models \
+  nvcr.io/nvidia/deepstream:6.4-triton-multiarch
+  
+sudo docker run -it --rm \
+  --gpus all \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v /home/smith/Videos:/videos \
+  -v /usr/local/cuda:/usr/local/cuda \
+  -v /home/smith/models:/models \
+   nvcr.io/nvidia/tao/tao-toolkit:5.0.0-tf1.15.5 /bin/bash
+  
+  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
+  
+  /opt/nvidia/tools/tao-converter /workspace/tao/actionrecognitionnet_trainable_rgb_3d/resnet18_3d_rgb_hmdb5_32.tlt \
+  -k nvidia_tao \
+  -d 3,16,112,112 \
+  -o predictions/Softmax \
+  -e /workspace/tao/actionrecognitionnet_trainable_rgb_3d/experiment.yaml \
+  -t fp16 \
+  -p input_1,1x3x16x112x112,1x3x16x112x112
+
+
+trtexec --onnx=yolov8n.onnx \
+        --saveEngine=yolov8n.engine \
+        --explicitBatch \
+        --workspace=4096 \
+        --fp16 \
+        --shapes=images:1x3x640x640 \
+        --verbose
+        
+from ultralytics import YOLO
+model = YOLO("yolov8s.pt")
+model.export(format="onnx", opset=12, dynamic=False, simplify=True, imgsz=1280)
+
+        
+yolo:
+
+[property]
+gpu-id=0
+net-scale-factor=0.0039215697906911373
+model-color-format=0
+model-engine-file=/models/yolov8n.engine
+#int8-calib-file=calib.table
+labelfile-path=/opt/nvidia/deepstream/deepstream-6.4/sources/apps/sample_apps/deepstream-test1/labels1.txt
+batch-size=1
+network-mode=0
+num-detected-classes=80
+interval=0
+gie-unique-id=1
+process-mode=1
+network-type=0
+cluster-mode=2
+maintain-aspect-ratio=1
+symmetric-padding=1
+#workspace-size=2000
+parse-bbox-func-name=NvDsInferParseYolo
+#parse-bbox-func-name=NvDsInferParseYoloCuda
+custom-lib-path=/opt/nvidia/deepstream/deepstream-6.4/sources/DeepStream-Yolo/nvdsinfer_custom_impl_Yolo/libnvdsinfer_custom_impl_Yolo.so
+engine-create-func-name=NvDsInferYoloCudaEngineGet
+
+[class-attrs-all]
+nms-iou-threshold=0.45
+pre-cluster-threshold=0.25
+topk=300
+
+cd /opt/nvidia/deepstream/deepstream-6.4/sources
+git clone https://github.com/marcoslucianops/DeepStream-Yolo.git
+cd DeepStream-Yolo
+
+make -C nvdsinfer_custom_impl_Yolo
+
+b1: truy cập vào docker
+
+b2:
+cd /opt/nvidia/deepstream/deepstream-6.4/sources
+
+b3:
+cd ~
+pip install -U pip
+git clone https://github.com/ultralytics/ultralytics
+cd ultralytics
+pip install -e ".[export]" onnxslim
+
+
+b4:
+cd ~
+git clone https://github.com/marcoslucianops/DeepStream-Yolo
+
+b5:
+cp ~/DeepStream-Yolo/utils/export_yolo11.py ~/ultralytics
+cd ultralytics
+
+b6
+wget https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11s.pt
+
+b7
+python3 export_yolo11.py -w yolo11s.pt
+
+b8
+cp yolo11s.pt.onnx labels.txt ~/DeepStream-Yolo
+cd ~/DeepStream-Yolo
+
+b9
+export CUDA_VER=12.4
+
+b10
+make -C nvdsinfer_custom_impl_Yolo clean && make -C nvdsinfer_custom_impl_Yolo
+
+b11
+nano /opt/nvidia/deepstream/deepstream-6.4/sources/DeepStream-Yolo/config_infer_primary_yolo11.txt:
+onnx-file=/models/yolo11s.pt.onnx
+
+[property]
+gpu-id=0
+net-scale-factor=0.0039215697906911373
+model-color-format=0
+onnx-file=/models/yolo11s.pt.onnx
+model-engine-file=/models/model_b1_gpu0_fp32.engine
+#int8-calib-file=calib.table
+labelfile-path=/opt/nvidia/deepstream/deepstream-6.4/sources/DeepStream-Yolo/labels.txt
+batch-size=1
+network-mode=0
+num-detected-classes=80
+interval=0
+gie-unique-id=1
+process-mode=1
+network-type=0
+cluster-mode=2
+maintain-aspect-ratio=1
+symmetric-padding=1
+#workspace-size=2000
+parse-bbox-func-name=NvDsInferParseYolo
+#parse-bbox-func-name=NvDsInferParseYoloCuda
+custom-lib-path=/opt/nvidia/deepstream/deepstream-6.4/sources/DeepStream-Yolo/nvdsinfer_custom_impl_Yolo/libnvdsinfer_custom_impl_Yolo.so
+engine-create-func-name=NvDsInferYoloCudaEngineGet
+
+[class-attrs-all]
+nms-iou-threshold=0.45
+pre-cluster-threshold=0.25
+topk=300
+
+
+b12
+nano /opt/nvidia/deepstream/deepstream-6.4/sources/DeepStream-Yolo/deepstream_app_config.txt:
+config-file=/opt/nvidia/deepstream/deepstream-6.4/sources/DeepStream-Yolo/config_infer_primary_yolo11.txt
+
+from torch.serialization import add_safe_globals
+from ultralytics.nn.tasks import DetectionModel
+
+add_safe_globals([DetectionModel])
+    ckpt = torch.load(weights, map_location='cpu', weights_only=False)
+    
+ffmpeg -i input.mov -vcodec libx264 -crf 23 output.mp4
+
+ffplay rtsp://admin:admin@10.227.228.233:8554/live
+
+GST_DEBUG=3 gst-launch-1.0 rtspsrc location=rtsp://10.227.228.233:8554/live protocols=tcp user-id=admin user-pw=admin latency=200 ! decodebin ! autovideosink
+
+nmap -p 8554 10.227.228.233
+
+ping 10.227.228.233
+
+sudo arp-scan --localnet
+
+
+sudo docker run -it --rm \
+  --gpus all \
+  --device=/dev/video0 \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v /home/smith/Videos:/videos \
+  -v /usr/local/cuda:/usr/local/cuda \
+  -v /home/smith/models:/models \
+  nvcr.io/nvidia/deepstream:6.4-gc-triton-devel
+  
+  
+apt update
+apt install -y python3-pip
+pip install pycuda
+
+
+import platform
+from threading import Lock
+import pycuda.driver as cuda
+import pycuda.autoinit
+import sys
+
+guard_platform_info = Lock()
+
+class PlatformInfo:
+    def __init__(self):
+        self.is_wsl_system = False
+        self.wsl_verified = False
+        self.is_integrated_gpu_system = False
+        self.is_integrated_gpu_verified = False
+        self.is_aarch64_platform = False
+        self.is_aarch64_verified = False
+
+    def is_wsl(self):
+        with guard_platform_info:
+            if not self.wsl_verified:
+                try:
+                    with open("/proc/version", "r") as version_file:
+                        version_info = version_file.readline().lower()
+                        self.wsl_verified = True
+                        if "microsoft" in version_info:
+                            self.is_wsl_system = True
+                except Exception as e:
+                    print(f"ERROR: Opening /proc/version failed: {e}")
+        return self.is_wsl_system
+
+    def is_integrated_gpu(self):
+        with guard_platform_info:
+            if not self.is_integrated_gpu_verified:
+                try:
+                    cuda.init()
+                    device = cuda.Device(0)
+                    attrs = device.get_attributes()
+                    # Check for integrated GPU attribute
+                    self.is_integrated_gpu_system = attrs.get(cuda.device_attribute.INTEGRATED, 0) == 1
+                    print("Is it Integrated GPU? :", self.is_integrated_gpu_system)
+                    self.is_integrated_gpu_verified = True
+                except Exception as e:
+                    print(f"ERROR: CUDA check failed: {e}")
+        return self.is_integrated_gpu_system
+
+    def is_platform_aarch64(self):
+        if not self.is_aarch64_verified:
+            if platform.uname()[4] == 'aarch64':
+                self.is_aarch64_platform = True
+            self.is_aarch64_verified = True
+        return self.is_aarch64_platform
+
+
+# Nếu bạn cần sửa sys.path
+sys.path.append('/opt/nvidia/deepstream/deepstream/lib')
+
+
+python3 deepstream_test_1.py /opt/nvidia/deepstream/deepstream-6.4/samples/streams/sample_720p.h264
+
+
+sudo docker run -it --rm \
+  --gpus all \
+  --runtime=nvidia \
+  --device=/dev/video0 \
+  --device=/dev/nvidia0 \
+  --device=/dev/nvidiactl \
+  --device=/dev/nvidia-modeset \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v /home/smith/Videos:/videos \
+  -v /usr/local/cuda:/usr/local/cuda \
+  -v /home/smith/models:/models \
+  nvcr.io/nvidia/deepstream:6.4-triton-multiarch
+
+
+
+
+
+
+
